@@ -1,0 +1,43 @@
+[
+    {
+      "image": "fig1.webp",
+      "label": "Figure 1. Ground truth attention algorithm is applied to (i) toxic data (hatespeech/offensive) and to data that is both (ii) sarcastic and toxic."
+    },
+    {
+      "image": "fig2.webp",
+      "label": "Figure 2. Attention vector calculation before the average of ground truth attention."
+    },
+    {
+      "image": "fig3.webp",
+      "label": "Figure 3. (a) Representation of the HateXplain [13] paper's model, showing the attention supervision for a particular head in the nth layer of the BERT model. (b) Representation of the BERT model showing how the attention of the model is trained using the ground truth attention and the total loss calculation."
+    },
+    {
+      "image": "fig4.webp",
+      "label": "Figure 4. (a) Description of how the data were selected and labeled. (b) Description of a certain data point that is labeled as both hate speech and sarcasm, the selected rationale of the benchmark datasets annotators, and our annotators' rationale for the data point."
+    },
+    {
+      "image": "fig5.webp",
+      "label": "Figure 5. (a) Heatmap chart of toxic and sarcasm data distribution. (b) Heatmap chart of toxic data and sarcasm data distribution, which effectively camouflaged and concealed the toxic data."
+    },
+    {
+      "image": "fig6.png",
+      "label": "Figure 6. (a) Training data distribution for sarcasm data. (b) Training data distribution for toxic disguised under sarcasm data. (c) Validation data distribution for sarcasm data. (d) Validation data distribution for toxic disguised under sarcasm data. (e) Testing data distribution for sarcasm data. (f) Testing data distribution for toxic disguised under sarcasm data."
+    },
+    {
+      "image": "fig7.webp",
+      "label": "Figure 7. (a) Confusion matrix for baseline method's result. (b) Confusion matrix for proposed method's result."
+    },
+    {
+      "image": "fig8.webp",
+      "label": "Figure 8. LIME-marked tokens that were deemed important for classification. (a) Baseline. (b) Proposed method."
+    },
+    {
+      "image": "figA1.webp",
+      "label": "Figure A1. LIME-marked tokens that were deemed important for classification. (a) Baseline [Example 1]. (b) Proposed method [Example 1]. (c) Baseline [Example 2]. (d) Proposed method [Example 2]."
+    },
+    {
+      "image": "figA2.webp",
+      "label": "Figure A2. LIME-marked tokens that were deemed important for classification. (a) Baseline [Example 3]. (b) Proposed method [Example 3]."
+    }
+  ]
+  

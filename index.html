@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hate Speech Detection by Using Rationales for Judging Sarcasm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .flow-arrow {
+            position: relative;
+            width: 2px;
+            background-color: #6b7280;
+            margin: 0 auto;
+        }
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid #6b7280;
+        }
+        .figure-container {
+            max-width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin: 1rem 0;
+        }
+        .figure-container img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Hate Speech Detection by Using Rationales for Judging Sarcasm</h1>
+            <p class="text-md text-gray-600 mt-2">An Interactive Summary</p>
+        </header>
+
+        <div class="max-w-4xl mx-auto space-y-4">
+
+            <!-- (i) Abstract -->
+            <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold text-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <span>(i) Abstract</span>
+                    <span class="accordion-icon text-2xl font-light text-gray-500">+</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-5 border-t border-gray-200 text-gray-600 leading-relaxed">
+                        <p>With the rise of social media, hate speech is increasingly disguised using complex linguistic forms like sarcasm. This research addresses the challenge of detecting hate speech camouflaged as sarcasm by introducing sarcasm-based rationales (text portions indicating sarcasm) alongside traditional hate/offensive rationales. A new dataset was created by re-labeling 3199 posts from the HateXplain benchmark dataset with sarcasm labels and rationales. By integrating these new rationales into a state-of-the-art BERT model, the study achieved a 0.01 increase in F1-score. More significantly, it demonstrated substantial improvements in explainability metrics like plausibility and faithfulness, suggesting that understanding sarcasm is key to building more robust and transparent hate speech detection systems.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- (ii) Introduction -->
+            <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold text-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <span>(ii) Introduction</span>
+                    <span class="accordion-icon text-2xl font-light text-gray-500">+</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-5 border-t border-gray-200 text-gray-600 leading-relaxed space-y-4">
+                        <p>Online hate speech poses a significant threat to individuals and communities, leading to psychological distress and real-world harm. While automated detection models exist, they often struggle with nuanced language and can exhibit biases. A major challenge is the use of sarcasm to mask hateful intent, a tactic that evades many current systems.</p>
+                        <p>This study aims to improve hate speech detection by specifically targeting hate concealed within sarcasm. The core idea is to enhance models by teaching them to recognize not just hateful words, but also the sarcastic context in which they are used. This is achieved by creating a new dataset with dual rationales—one for hate/offense and another for sarcasm—and developing a method to integrate this information into the model's learning process.</p>
+                        <p><strong>Contributions:</strong></p>
+                        <ul class="list-disc list-inside pl-4 space-y-2">
+                            <li>A new dataset with dual labels for hate/offensive content and sarcasm, complete with corresponding rationales.</li>
+                            <li>A novel preprocessing method to combine sarcasm and hate rationales into a unified attention mechanism for the model.</li>
+                            <li>Demonstration that this approach improves both classification accuracy and, crucially, the model's explainability.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- (iii) Related Works & Research Gap -->
+            <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold text-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <span>(iii) Related Works & Research Gap</span>
+                    <span class="accordion-icon text-2xl font-light text-gray-500">+</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-5 border-t border-gray-200 text-gray-600 leading-relaxed space-y-4">
+                       <p>Previous research on hate speech detection has produced numerous datasets and models. However, many early datasets conflated "hate speech" with "offensive language," leading to imprecise models. The HateXplain dataset was a significant step forward, providing not just labels (hate, offensive, normal) but also human-annotated "rationales"—the specific text snippets that justify a label. This improved model interpretability.</p>
+                       <p class="font-semibold text-gray-700">Research Gap:</p>
+                       <p>Despite these advances, a critical gap remains: no prior research has systematically explored the intersection of hate speech and sarcasm. Social media users frequently use sarcastic humor to spread hate in a way that is subtle and difficult for automated systems to detect. Existing models, even those trained on sophisticated datasets like HateXplain, are not explicitly designed to understand this form of linguistic camouflage. This work directly addresses this gap by creating the first dataset and method focused on detecting hate hidden under the guise of sarcasm.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- (iv) Proposed Method -->
+            <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold text-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <span>(iv) Proposed Method</span>
+                    <span class="accordion-icon text-2xl font-light text-gray-500">+</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-5 border-t border-gray-200 text-gray-600 leading-relaxed space-y-6">
+                        <p>The core of the proposed method is a novel algorithm to calculate a "ground truth attention" vector for the model. This vector tells the model which words in a sentence are most important for its decision. The innovation lies in how it combines rationales for both toxic content and sarcasm for posts that are labeled as both.</p>
+                        <h3 class="font-semibold text-lg text-gray-700 mt-4">Attention Vector Calculation Flowchart</h3>
+                        <div class="flex flex-col items-center text-center text-sm">
+                            <div class="p-4 bg-blue-100 border border-blue-300 rounded-lg shadow w-full md:w-3/4">
+                                <strong>Input:</strong> A post labeled as both (Toxic) and (Sarcastic).
+                                <br>Two sets of rationales: Hate/Offensive (H) and Sarcasm (S).
+                            </div>
+                            <div class="h-8 flow-arrow"></div>
+                            <div class="p-4 bg-gray-100 border border-gray-300 rounded-lg shadow w-full md:w-3/4">
+                                <strong>Step 1: Convert Rationales to Vectors</strong>
+                                <p>For each token (word) in the post, create two binary vectors, H and S. A token gets a '1' if it's in the rationale, '0' otherwise.</p>
+                            </div>
+                            <div class="h-8 flow-arrow"></div>
+                            <div class="p-4 bg-green-100 border border-green-300 rounded-lg shadow w-full md:w-3/4">
+                                <strong class="text-base">Step 2: Combine Vectors (Token-by-Token)</strong>
+                                <p class="text-left mt-2 grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <span class="p-2 bg-white rounded border"><strong>If S > H:</strong><br> New Value = (S + H) / 2 <br> (Gives weight to sarcasm)</span>
+                                    <span class="p-2 bg-white rounded border"><strong>If S < H:</strong><br> New Value = H <br> (Prioritizes explicit hate)</span>
+                                    <span class="p-2 bg-white rounded border"><strong>If S == H:</strong><br> New Value = H + (S+H)/2 <br> (Amplifies overlapping signals)</span>
+                                </p>
+                            </div>
+                            <div class="h-8 flow-arrow"></div>
+                            <div class="p-4 bg-blue-100 border border-blue-300 rounded-lg shadow w-full md:w-3/4">
+                                <strong>Step 3: Final Ground Truth Attention</strong>
+                                <p>The combined vector is averaged across all annotators and normalized using a softmax function. This final vector is used to supervise the BERT model's attention mechanism.</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-6">
+                            <div class="w-full md:w-3/4">
+                                <div class="figure-container">
+                                    <img src="figures/fig1.webp" alt="Figure 1: Ground truth attention algorithm is applied to (i) toxic data (hatespeech/offensive) and to data that is both (ii) sarcastic and toxic." />
+                                </div>
+                                <p class="text-sm italic text-center mt-2 text-gray-600">Figure 1: Ground truth attention algorithm is applied to (i) toxic data (hatespeech/offensive) and to data that is both (ii) sarcastic and toxic.</p>
+                            </div>
+                        </div>
+                         <div class="flex justify-center mt-6">
+                            <div class="w-full md:w-3/4">
+                                <div class="figure-container">
+                                    <img src="figures/fig2.webp" alt="Figure 2: Attention vector calculation before the average of ground truth attention." />
+                                </div>
+                                <p class="text-sm italic text-center mt-2 text-gray-600">Figure 2: Attention vector calculation before the average of ground truth attention.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- (v) Data Description -->
+            <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold text-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <span>(v) Data Description</span>
+                    <span class="accordion-icon text-2xl font-light text-gray-500">+</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-5 border-t border-gray-200 text-gray-600 leading-relaxed space-y-6">
+                        <p>A new dataset was created by randomly selecting <strong>3199 data points</strong> from the public HateXplain dataset. Three independent annotators manually labeled each post for sarcasm and provided a rationale for their decision. A post was marked as "sarcastic" if at least one annotator identified it as such.</p>
+                        
+                        <div class="flex justify-center mt-6">
+                            <div class="w-full md:w-3/4">
+                                <div class="figure-container">
+                                    <img src="figures/fig4.webp" alt="Figure 4: (a) Description of how the data were selected and labeled. (b) Description of a certain data point that is labeled as both hate speech and sarcasm, the selected rationale of the benchmark dataset's annotators, and our annotators' rationale for the data point." />
+                                </div>
+                                <p class="text-sm italic text-center mt-2 text-gray-600">Figure 4: (a) Description of how the data were selected and labeled. (b) Description of a certain data point that is labeled as both hate speech and sarcasm, the selected rationale of the benchmark dataset's annotators, and our annotators' rationale for the data point.</p>
+                            </div>
+                        </div>
+
+                        <h3 class="font-semibold text-lg text-gray-700">Data Distribution and Splitting</h3>
+                         <div class="flex justify-center mt-6">
+                            <div class="w-full md:w-3/4">
+                                <div class="figure-container">
+                                    <img src="figures/fig5.webp" alt="Figure 5: (a) Heatmap chart of toxic and sarcasm data distribution. (b) Heatmap chart of toxic data and sarcasm data distribution, which effectively camouflaged and concealed the toxic data." />
+                                </div>
+                                <p class="text-sm italic text-center mt-2 text-gray-600">Figure 5: (a) Heatmap chart of toxic and sarcasm data distribution. (b) Heatmap chart of toxic data and sarcasm data distribution, which effectively camouflaged and concealed the toxic data.</p>
+                            </div>
+                        </div>
+
+                        <p>The dataset was imbalanced. A stratified split was used to maintain class balance across the training, validation, and testing sets.</p>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full bg-white border border-gray-300 text-center">
+                                <thead class="bg-gray-200">
+                                    <tr>
+                                        <th class="py-2 px-4 border-b">Data Categories</th>
+                                        <th class="py-2 px-4 border-b">Total Amount</th>
+                                        <th class="py-2 px-4 border-b">Training</th>
+                                        <th class="py-2 px-4 border-b">Validation</th>
+                                        <th class="py-2 px-4 border-b">Testing</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="py-2 px-4 border-b">All category</td>
+                                        <td class="py-2 px-4 border-b">3199</td>
+                                        <td class="py-2 px-4 border-b">2599</td>
+                                        <td class="py-2 px-4 border-b">300</td>
+                                        <td class="py-2 px-4 border-b">300</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="py-2 px-4 border-b">Toxic (Hate + Offensive)</td>
+                                        <td class="py-2 px-4 border-b">1637</td>
+                                        <td class="py-2 px-4 border-b">1320</td>
+                                        <td class="py-2 px-4 border-b">164</td>
+                                        <td class="py-2 px-4 border-b">153</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="py-2 px-4 border-b">Sarcasm</td>
+                                        <td class="py-2 px-4 border-b">1487</td>
+                                        <td class="py-2 px-4 border-b">1198</td>
+                                        <td class="py-2 px-4 border-b">145</td>
+                                        <td class="py-2 px-4 border-b">144</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 font-semibold bg-blue-50">
+                                        <td class="py-2 px-4 border-b">Toxic under Sarcasm</td>
+                                        <td class="py-2 px-4 border-b">755</td>
+                                        <td class="py-2 px-4 border-b">608</td>
+                                        <td class="py-2 px-4 border-b">79</td>
+                                        <td class="py-2 px-4 border-b">68</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-sm italic text-center mt-2">The "Toxic under Sarcasm" category, containing 755 posts, is the key subset used for the proposed method.</p>
+                         <div class="flex justify-center mt-6">
+                            <div class="w-full md:w-3/4">
+                                <div class="figure-container">
+                                    <img src="figures/fig6.png" alt="Figure 6: (a) Training data distribution for sarcasm data. (b) Training data distribution for toxic disguised under sarcasm data. (c) Validation data distribution for sarcasm data. (d) Validation data distribution for toxic disguised under sarcasm data. (e) Testing data distribution for sarcasm data. (f) Testing data distribution for toxic disguised under sarcasm data." />
+                                </div>
+                                <p class="text-sm italic text-center mt-2 text-gray-600">Figure 6: (a) Training data distribution for sarcasm data. (b) Training data distribution for toxic disguised under sarcasm data. (c) Validation data distribution for sarcasm data. (d) Validation data distribution for toxic disguised under sarcasm data. (e) Testing data distribution for sarcasm data. (f) Testing data distribution for toxic disguised under sarcasm data.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- (vi) Experimental Results & Analysis -->
+            <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold text-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <span>(vi) Experimental Results & Analysis</span>
+                    <span class="accordion-icon text-2xl font-light text-gray-500">+</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-5 border-t border-gray-200 text-gray-600 leading-relaxed space-y-6">
+                        <p>The BERT model was evaluated on both performance (accuracy, F1-score) and explainability (plausibility, faithfulness) metrics. The "Baseline" method uses only the original HateXplain rationales, while the "Proposed Method" uses the new combined sarcasm-toxic rationales.</p>
+
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full bg-white border border-gray-300">
+                                <thead class="bg-gray-200">
+                                    <tr>
+                                        <th rowspan="2" class="py-2 px-4 border-b border-r">Method</th>
+                                        <th colspan="3" class="py-2 px-4 border-b border-r">Performance</th>
+                                        <th colspan="5" class="py-2 px-4 border-b">Explainability</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="py-2 px-2 border-b border-r text-sm">Acc. ↑</th>
+                                        <th class="py-2 px-2 border-b border-r text-sm">Macro F1 ↑</th>
+                                        <th class="py-2 px-2 border-b border-r text-sm">AUROC ↑</th>
+                                        <th class="py-2 px-2 border-b border-r text-sm">IOU F1 ↑</th>
+                                        <th class="py-2 px-2 border-b border-r text-sm">Token F1 ↑</th>
+                                        <th class="py-2 px-2 border-b border-r text-sm">AUPRC ↑</th>
+                                        <th class="py-2 px-2 border-b border-r text-sm">Suff. ↓</th>
+                                        <th class="py-2 px-2 border-b text-sm">Comp. ↑</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center hover:bg-gray-50">
+                                        <td class="py-2 px-4 border-b border-r font-semibold">Baseline</td>
+                                        <td class="py-2 px-4 border-b border-r">0.7425</td>
+                                        <td class="py-2 px-4 border-b border-r">0.6883</td>
+                                        <td class="py-2 px-4 border-b border-r">0.8264</td>
+                                        <td class="py-2 px-4 border-b border-r">0.0577</td>
+                                        <td class="py-2 px-4 border-b border-r">0.2799</td>
+                                        <td class="py-2 px-4 border-b border-r">0.3884</td>
+                                        <td class="py-2 px-4 border-b border-r">0.1363</td>
+                                        <td class="py-2 px-4 border-b">0.1789</td>
+                                    </tr>
+                                    <tr class="text-center hover:bg-gray-50 bg-green-50">
+                                        <td class="py-2 px-4 border-b border-r font-semibold">Proposed Method</td>
+                                        <td class="py-2 px-4 border-b border-r font-bold">0.7492</td>
+                                        <td class="py-2 px-4 border-b border-r font-bold">0.6983</td>
+                                        <td class="py-2 px-4 border-b border-r font-bold">0.8450</td>
+                                        <td class="py-2 px-4 border-b border-r">0.0429</td>
+                                        <td class="py-2 px-4 border-b border-r font-bold">0.3232</td>
+                                        <td class="py-2 px-4 border-b border-r font-bold">0.5667</td>
+                                        <td class="py-2 px-4 border-b border-r font-bold">0.0546</td>
+                                        <td class="py-2 px-4 border-b">-0.0655</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-sm italic text-center mt-2">↑ Higher is better. ↓ Lower is better.</p>
+                        
+                        <h3 class="font-semibold text-lg text-gray-700">Analysis</h3>
+                        <ul class="list-disc list-inside pl-4 space-y-2">
+                           <li><strong>Performance:</strong> There was a slight but consistent improvement in performance metrics, with the Macro F1 score increasing by 0.01.</li>
+                           <li><strong>Explainability:</strong> The most significant gains were in explainability. The proposed method showed major improvements in Token F1 (+0.04), AUPRC (+0.17), and Sufficiency (-0.08). This means the rationales identified by the model were more aligned with human judgments (plausibility) and were more critical to the model's own predictions (faithfulness).</li>
+                        </ul>
+                        <div class="flex justify-center mt-6">
+                            <div class="w-full md:w-3/4">
+                                <div class="figure-container">
+                                    <img src="figures/fig7.webp" alt="Figure 7: (a) Confusion matrix for baseline method's result. (b) Confusion matrix for proposed method's result." />
+                                </div>
+                                <p class="text-sm italic text-center mt-2 text-gray-600">Figure 7: (a) Confusion matrix for baseline method's result. (b) Confusion matrix for proposed method's result.</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-6">
+                            <div class="w-full md:w-3/4">
+                                <div class="figure-container">
+                                    <img src="figures/fig8.webp" alt="Figure 8: LIME-marked tokens that were deemed important for classification. (a) Baseline. (b) Proposed method." />
+                                </div>
+                                <p class="text-sm italic text-center mt-2 text-gray-600">Figure 8: LIME-marked tokens that were deemed important for classification. (a) Baseline. (b) Proposed method.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- (vii) Conclusion -->
+            <div class="accordion-item bg-white border border-gray-200 rounded-lg shadow-sm">
+                <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold text-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <span>(vii) Conclusion</span>
+                    <span class="accordion-icon text-2xl font-light text-gray-500">+</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="p-5 border-t border-gray-200 text-gray-600 leading-relaxed space-y-4">
+                        <p>This study successfully demonstrates that incorporating sarcasm-based rationales improves the detection of hate speech, particularly when it is concealed. While the improvement in raw performance metrics was modest, the significant enhancement in model explainability (plausibility and faithfulness) is a crucial finding. It suggests that for complex social tasks like content moderation, focusing solely on accuracy is insufficient. A model that can provide faithful, human-aligned reasoning for its decisions is more trustworthy and ultimately more valuable.</p>
+                        <p class="font-semibold text-gray-700">Future Work:</p>
+                        <p>Future research will involve applying this methodology to other Large Language Models (LLMs) to test its generalizability. Additionally, future data annotation efforts will aim to include more external context for each post, which could further improve the accuracy of sarcasm detection.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const accordionItems = document.querySelectorAll('.accordion-item');
+
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                const content = item.querySelector('.accordion-content');
+                const icon = item.querySelector('.accordion-icon');
+
+                header.addEventListener('click', () => {
+                    const isExpanded = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                    // Close all other accordions
+                    accordionItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.querySelector('.accordion-content').style.maxHeight = '0px';
+                            otherItem.querySelector('.accordion-icon').textContent = '+';
+                        }
+                    });
+
+                    // Toggle the clicked accordion
+                    if (isExpanded) {
+                        content.style.maxHeight = '0px';
+                        icon.textContent = '+';
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.textContent = '−';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
